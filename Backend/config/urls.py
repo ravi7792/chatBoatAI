@@ -14,8 +14,20 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.urls import include, path
+from pathlib import Path
+
+from django.http import FileResponse, Http404
+from django.urls import include, path, re_path
+
+
+def frontend(request, path=""):
+    frontend_dist = Path(__file__).resolve().parent.parent / "frontend_dist"
+    index_file = frontend_dist / "index.html"
+    if not index_file.exists():
+        raise Http404("Frontend build not found.")
+    return FileResponse(index_file.open("rb"), content_type="text/html")
 
 urlpatterns = [
     path('api/', include('api.urls')),
+    re_path(r"^(?!api(?:/|$)).*$", frontend),
 ]

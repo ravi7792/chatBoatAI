@@ -6,3 +6,5 @@ google-genai>=1.0
 openai>=2.0
 python-dotenv>=1.2
 pymongo>=4.20
+gunicorn>=23.0
+whitenoise>=6.9
