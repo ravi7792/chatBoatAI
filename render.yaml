@@ -2,16 +2,16 @@ services:
   - type: web
     name: chatboat-ai
     runtime: python
-    buildCommand: repo_root="$(git rev-parse --show-toplevel)" && cd "$repo_root/Frontend" && npm ci && VITE_API_URL=/api npm run build && cd "$repo_root" && rm -rf Backend/frontend_dist && mv Frontend/dist Backend/frontend_dist && pip install -r "$repo_root/Backend/requirements.txt" && python "$repo_root/Backend/manage.py" collectstatic --no-input
+    buildCommand: cd Frontend && npm ci && VITE_API_URL=/api npm run build && cd .. && rm -rf Backend/frontend_dist && mv Frontend/dist Backend/frontend_dist && pip install -r requirements.txt && python Backend/manage.py collectstatic --no-input
     startCommand: gunicorn --chdir Backend config.wsgi:application
     envVars:
       - key: DJANGO_SECRET_KEY
         generateValue: true
-      - key: mongodb+srv://ravijat20_db_user:Lv29yRj007htyUMV@cluster0.zsscxmq.mongodb.net
+      - key: MONGODB_URI
         sync: false
       - key: MONGODB_DB
         value: chatbot_ai
-      - key: AQ.Ab8RN6LFJKqb3BeIz5fVXbAjUeoqbiULoQE2y2V8Bbi680pfiA
+      - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
