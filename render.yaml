@@ -2,8 +2,8 @@ services:
   - type: web
     name: chatboat-ai
     runtime: python
-    buildCommand: cd $RENDER_REPO_DIR/Frontend && npm ci && VITE_API_URL=/api npm run build && cd $RENDER_REPO_DIR && rm -rf Backend/frontend_dist && mv Frontend/dist Backend/frontend_dist && pip install -r $RENDER_REPO_DIR/Backend/requirements.txt && python $RENDER_REPO_DIR/Backend/manage.py collectstatic --no-input
-    startCommand: cd $RENDER_REPO_DIR/Backend && gunicorn config.wsgi:application
+    buildCommand: repo_root="$(git rev-parse --show-toplevel)" && cd "$repo_root/Frontend" && npm ci && VITE_API_URL=/api npm run build && cd "$repo_root" && rm -rf Backend/frontend_dist && mv Frontend/dist Backend/frontend_dist && pip install -r "$repo_root/Backend/requirements.txt" && python "$repo_root/Backend/manage.py" collectstatic --no-input
+    startCommand: repo_root="$(git rev-parse --show-toplevel)" && cd "$repo_root/Backend" && gunicorn config.wsgi:application
     envVars:
       - key: DJANGO_SECRET_KEY
         generateValue: true
