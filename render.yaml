@@ -2,7 +2,7 @@ services:
   - type: web
     name: chatboat-ai
     runtime: python
-    buildCommand: cd Frontend && npm ci && VITE_API_URL=/api npm run build && rm -rf ../Backend/frontend_dist && mv dist ../Backend/frontend_dist && cd ../Backend && pip install -r requirements.txt && python manage.py collectstatic --no-input
+    buildCommand: cd Frontend && npm ci && VITE_API_URL=/api npm run build && cd .. && rm -rf Backend/frontend_dist && mv Frontend/dist Backend/frontend_dist && pip install -r Backend/requirements.txt && python Backend/manage.py collectstatic --no-input
     startCommand: cd Backend && gunicorn config.wsgi:application
     envVars:
       - key: DJANGO_SECRET_KEY
