@@ -7,11 +7,11 @@ services:
     envVars:
       - key: DJANGO_SECRET_KEY
         generateValue: true
-      - key: mongodb+srv://ravijat20_db_user:Lv29yRj007htyUMV@cluster0.zsscxmq.mongodb.net
+      - key: MONGODB_URI
         sync: false
       - key: MONGODB_DB
         value: chatbot_ai
-      - key: AQ.Ab8RN6LFJKqb3BeIz5fVXbAjUeoqbiULoQE2y2V8Bbi680pfiA
+      - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
